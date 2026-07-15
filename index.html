@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>AWGP Gallery</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;
+background:linear-gradient(180deg,#eef6ff 0%,#ffffff 35%,#fff9ef 100%);
+color:#222}
+header{background:linear-gradient(90deg,#0b4ea2,#1f74d6,#5bbcff);
+color:#fff;padding:18px 0;position:sticky;top:0;z-index:10;
+box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+.logo{font-size:28px;font-weight:700}
+.menu a{color:#fff;text-decoration:none;margin-left:22px;font-weight:600}
+.hero{height:430px;background:url('hero.jpg') center/cover;position:relative}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(5,30,70,.65),rgba(5,30,70,.45))}
+.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hero h1{font-size:54px;margin:0}.hero p{font-size:20px}
+.container{max-width:1200px;margin:55px auto;padding:0 20px}
+.album-title{display:table;margin:0 auto 28px;padding:14px 40px;border-radius:50px;
+background:linear-gradient(90deg,#0b4ea2,#39a7ff);color:#fff;font-size:32px;font-weight:700;
+box-shadow:0 10px 25px rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{position:relative;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.card img{width:100%;height:220px;object-fit:cover;transition:.45s}
+.card:hover img{transform:scale(1.08)}
+.overlay{position:absolute;inset:0;background:rgba(11,78,162,.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;opacity:0;transition:.3s}
+.card:hover .overlay{opacity:1}
+.btn{text-align:center;margin:30px}.btn a{background:#0b4ea2;color:#fff;padding:13px 28px;border-radius:30px;text-decoration:none}
+footer{margin-top:60px;background:linear-gradient(90deg,#06264f,#0b4ea2);color:#fff;padding:40px 20px}
+.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.2);margin-top:25px;padding-top:15px}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);align-items:center;justify-content:center}
+#lightbox img{max-width:90%;max-height:90%}
+</style></head>
+<body>
+<header><div class='nav'><div class='logo'>AWGP Photos</div><div class='menu'><a href='#'>Home</a><a href='#'>Albums</a><a href='#'>Events</a><a href='#'>Contact</a></div></div></header>
+<section class='hero'><div class='txt'><h1>AWGP Photo Gallery</h1><p>Capturing Divine Moments • Shantikunj Haridwar</p></div></section>
+
+<section class='container'>
+  <div class='album-title'>Album 1</div>
+  <div class='grid'>
+    <div class='card'><img src='photo1.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo2.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo3.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo4.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+  </div>
+  <div class='btn'><a href='#'>View More Photos</a></div>
+</section>
+
+<section class='container'>
+  <div class='album-title'>Album 2</div>
+  <div class='grid'>
+    <div class='card'><img src='photo5.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo6.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo7.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo8.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+  </div>
+  <div class='btn'><a href='#'>View More Photos</a></div>
+</section>
+
+<section class='container'>
+  <div class='album-title'>Album 3</div>
+  <div class='grid'>
+    <div class='card'><img src='photo9.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo10.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo11.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+    <div class='card'><img src='photo12.jpg' onclick='openImg(this.src)'><div class='overlay'>View Image</div></div>
+  </div>
+  <div class='btn'><a href='#'>View More Photos</a></div>
+</section>
+
+<footer>
+  <div class='foot'>
+    <div><h3>AWGP Photos</h3><p>Preserving memories of spiritual events.</p></div>
+    <div><h3>Quick Links</h3><p>Home<br>Albums<br>Events</p></div>
+    <div><h3>Contact</h3><p>Shantikunj, Haridwar<br>info@example.com</p></div>
+  </div>
+  <div class='copy'>© 2026 AWGP Photo Gallery. All Rights Reserved.</div>
+</footer>
+
+<div id='lightbox' onclick="this.style.display='none'"><img id='lb'></div>
+<script>function openImg(s){lb.src=s;lightbox.style.display='flex';}</script>
+</body>
+</html>
